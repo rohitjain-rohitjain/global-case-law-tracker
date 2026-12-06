@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Global Case Law Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="newtab.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="dateline"><span id="dateline"></span><span class="upd" id="updated"></span></div>
+      <h1>Global Case Law Tracker</h1>
+      <div class="mast-right">
+      <div class="mast-actions">
+        <button id="sourcesBtn" class="pill strong" title="Choose and add sources">⊕ Sources</button>
+        <div class="export-wrap">
+          <button id="exportBtn" class="pill" title="Save stories as an HTML file">⇩ Export</button>
+          <div id="exportMenu" class="live-menu export-menu" hidden>
+            <div class="lm-title">Export as HTML</div>
+            <label class="ex-row"><span>Day</span><select id="exDay"></select></label>
+            <label class="ex-row"><span>Publications</span><select id="exPub"></select></label>
+            <label class="ex-row"><span>Section</span><select id="exSec"></select></label>
+            <label class="ex-row"><span>Keyword</span><input id="exQ" placeholder="Optional, e.g. Securities" autocomplete="off"></label>
+            <label class="ex-check"><input type="checkbox" id="exSum" checked> Include summaries</label>
+            <button id="exGo" class="primary">⇩ Download HTML</button>
+            <p class="lm-note" id="exNote">Saved to your Downloads folder. The archive keeps every judgment seen in the last 7 days, including ones that have since dropped out of the feeds.</p>
+          </div>
+        </div>
+        <button id="statusBtn" class="pill" title="Feed status">…</button>
+        <div class="live-wrap">
+          <button id="liveBtn" class="pill live" title="Auto-refresh settings"><span class="pulse"></span><span id="liveText">Live</span></button>
+          <div id="liveMenu" class="live-menu" hidden>
+            <div class="lm-title">Auto-refresh</div>
+            <div class="seg small" id="intSeg">
+              <button data-int="60">1 min</button><button data-int="120">2 min</button><button data-int="300">5 min</button><button data-int="0">Off</button>
+            </div>
+            <button id="refreshNow" class="primary">↻ Refresh now</button>
+            <p class="lm-note">Pauses while this tab is hidden and catches up when you return. Court feeds are checked at most every 30 minutes. All open tabs share one refresh.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mast-row2">
+      <div class="ctl ntp-ctl" title="Choose whether this page opens every time you open a new tab. You can always open it from the extension's toolbar icon.">
+        <span>Open on every new tab</span>
+        <div class="seg small" id="ntpSeg"><button data-ntp="1">Yes</button><button data-ntp="0">No</button></div>
+      </div>
+      </div>
+      </div>
+    </div>
+    <nav class="controls">
+      <div class="seg" id="viewSeg">
+        <button data-view="front">Front page</button>
+        <button data-view="latest">Latest</button>
+        <button data-view="list">List</button>
+      </div>
+      <div class="chips scroll" id="paperChips"></div>
+      <input id="search" type="search" placeholder="Search case names" autocomplete="off">
+    </nav>
+    <nav class="controls sub">
+      <div class="chips" id="sectionChips"></div>
+      <div class="right-ctl">
+        <div class="ctl" id="courtCtl" hidden title="Where US federal appeals court judgments come from. If the chosen source fails or has had nothing new for 10 days, the other one is used automatically.">
+          <span>Court source</span>
+          <div class="seg small" id="courtSeg"><button data-src="cl">CourtListener</button><button data-src="gi">GovInfo</button></div>
+        </div>
+        <div class="ctl">
+          <span>Theme</span>
+          <select id="themeSel" title="Colour theme">
+            <option value="auto">Auto</option><option value="classic">Classic</option><option value="sepia">Sepia</option>
+            <option value="dark">Dark</option><option value="terminal">Terminal</option>
+          </select>
+        </div>
+        <div class="ctl list-only">
+          <span>Columns</span>
+          <div class="seg small" id="colSeg">
+            <button data-cols="auto">Fit all</button>
+            <button data-cols="3">3</button><button data-cols="4">4</button><button data-cols="5">5</button>
+            <button data-cols="6">6</button><button data-cols="7">7</button><button data-cols="8">8</button>
+          </div>
+        </div>
+        <div class="ctl list-only">
+          <span>Per source</span>
+          <div class="seg small" id="nSeg">
+            <button data-n="8">8</button><button data-n="12">12</button><button data-n="20">20</button>
+          </div>
+        </div>
+        <div class="ctl" title="Paid sites' feeds often have no pictures. On: the page fetches each story's picture slowly (FT, Bloomberg, WSJ at most 10 an hour). Off: those stories show a coloured tile.">
+          <span>Pictures from paid sites</span>
+          <div class="seg small" id="paidSeg"><button data-paid="1">On</button><button data-paid="0">Off</button></div>
+        </div>
+        <div class="ctl">
+          <span>Thumbnails</span>
+          <div class="seg small" id="thumbSeg">
+            <button data-thumbs="large">Large</button>
+            <button data-thumbs="small">Small</button>
+            <button data-thumbs="off">Off</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section id="statusPanel" class="status-panel" hidden></section>
+  <main id="main"><p class="empty">Loading your papers…</p></main>
+
+  <!-- Sources manager -->
+  <div id="mgr" class="mgr" hidden>
+    <div class="mgr-box">
+      <div class="mgr-head">
+        <h2>Sources</h2>
+        <div class="seg" id="mgrTabs">
+          <button data-tab="mine">My sources</button>
+          <button data-tab="catalog">Catalogue</button>
+          <button data-tab="add">Add new</button>
+        </div>
+        <button id="mgrClose" class="pill strong">Done</button>
+      </div>
+      <div id="mgrBody" class="mgr-body"></div>
+    </div>
+  </div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="courts.js"></script>
+  <script src="catalog.js"></script>
+  <script src="newtab.js"></script>
+  <script src="archive.js"></script>
+</body>
+</html>

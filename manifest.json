@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Global Case Law Tracker",
+  "version": "1.0",
+  "description": "Judgments from courts worldwide on one page: US federal and state courts, UK, EU and international, and Commonwealth courts.",
+  "action": {
+    "default_title": "Open Global Case Law Tracker"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}
