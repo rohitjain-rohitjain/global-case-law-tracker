@@ -22,7 +22,9 @@ The extension connects directly from your browser to:
 - the US District Court for the Southern District of New York's filing system, only if you switch on the SDNY docket feed
 - Google News, only for courts marked "(news)" and for any news searches you add
 
-Requests are sent without your login cookies. The extension does not look up pictures on court websites. These websites receive the same technical information as on any normal visit (for example your IP address and browser type) and are governed by their own privacy policies.
+Requests are sent without your login cookies. Chrome lets the extension read only the courts and services in its catalogue. If you add another site, Chrome asks you first, and you can withdraw that access at any time from the extension's details page in Chrome.
+
+The extension does not look up pictures on court websites. These websites receive the same technical information as on any normal visit (for example your IP address and browser type) and are governed by their own privacy policies.
 
 ## Contact
 
