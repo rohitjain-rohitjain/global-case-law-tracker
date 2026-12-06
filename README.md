@@ -167,7 +167,7 @@ Your courts and settings are kept, because they are stored in Chrome, not in the
 - The Court of Justice of the EU has retired its judgments feed, so it mostly shows news coverage
 - Courts marked "(news)" show news reports of rulings, which may be incomplete
 - India is not covered, because Indian courts publish no feeds
-- This is a personal project, provided as is. It is not published on the Chrome Web Store
+- This is a personal project, provided as is. 
 
 ## Disclaimer, privacy and licence
 
