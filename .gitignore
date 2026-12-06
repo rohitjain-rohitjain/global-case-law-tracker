@@ -1,0 +1,12 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Exported source lists (personal settings, keep them off GitHub)
+front-page-sources*.json
+
+# Packaged copies
+*.zip
+*.crx
+*.pem
